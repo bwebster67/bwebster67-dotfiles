@@ -1,0 +1,4 @@
+style = /home/bwebster/.config/wofi/styles.css
+
+allow_images=true
+image_size=30

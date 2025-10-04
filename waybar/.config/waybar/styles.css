@@ -1,0 +1,72 @@
+#waybar {
+	/*background-color: #1c1c1c;*/
+	background-color: rgba(255, 255, 255, 0.8);
+	/*background-color: rgb(28, 28, 28);*/
+	opacity: 0.8;
+	border-style: solid;
+	/*border-color: rgba(0, 208, 255, 0.8);*/
+	border-color: rgb(227, 144, 00);
+	/*top, right, bottom, left*/
+	border-width: 2px 2px 2px 2px; 
+	border-radius: 5px;
+}
+
+/*hyprland border gradiant colors
+* rgba(e39000ee) rgba(efc70eee) 45deg */
+
+#workspaces, 
+#pulseaudio,
+#power-profiles-daemon,
+#backlight,
+#battery,
+#network,
+#clock {
+	color: blue;
+	border-style: solid;
+	border-color: rgb(227, 144, 00);
+	/*border-color: rgb(0, 208, 255);*/
+	border-width: 2px;
+	/*border-left: 3px;
+	border-right: 3px;*/
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	margin-left: 2px;
+	margin-right: 2px;
+}
+
+/* pulseaudio container: give it a fixed height and background contrast */
+/*#pulseaudio {
+	padding: 4px;
+	background: rgba(255,255,255,0.1);
+	border-style: solid;
+	border-top:    2px;
+	border-bottom: 2px;
+	border-left:   2px;
+	margin-top: 10px;
+	margin-bottom: 10px;
+}*/
+
+#pulseaudio.v0   { border-right: 0px solid   currentColor; margin-right: 100px; }
+#pulseaudio.v5   { border-right: 5px solid   currentColor; margin-right: 95px;}
+#pulseaudio.v10  { border-right: 10px solid  currentColor; margin-right: 90px;}
+#pulseaudio.v15  { border-right: 15px solid  currentColor; margin-right: 85px;}
+#pulseaudio.v20  { border-right: 20px solid  currentColor; margin-right: 80px;}
+#pulseaudio.v25  { border-right: 25px solid  currentColor; margin-right: 75px;}
+#pulseaudio.v30  { border-right: 30px solid  currentColor; margin-right: 70px;}
+#pulseaudio.v35  { border-right: 35px solid  currentColor; margin-right: 65px;}
+#pulseaudio.v40  { border-right: 40px solid  currentColor; margin-right: 60px;}
+#pulseaudio.v45  { border-right: 45px solid  currentColor; margin-right: 55px;}
+#pulseaudio.v50  { border-right: 50px solid  currentColor; margin-right: 50px;}
+#pulseaudio.v55  { border-right: 55px solid  currentColor; margin-right: 45px;}
+#pulseaudio.v60  { border-right: 60px solid  currentColor; margin-right: 40px;}
+#pulseaudio.v65  { border-right: 65px solid  currentColor; margin-right: 35px;}
+#pulseaudio.v70  { border-right: 70px solid  currentColor; margin-right: 30px;}
+#pulseaudio.v75  { border-right: 75px solid  currentColor; margin-right: 25px;}
+#pulseaudio.v80  { border-right: 80px solid  currentColor; margin-right: 20px;}
+#pulseaudio.v85  { border-right: 85px solid  currentColor; margin-right: 15px;}
+#pulseaudio.v90  { border-right: 90px solid  currentColor; margin-right: 10px;}
+#pulseaudio.v95  { border-right: 95px solid  currentColor; margin-right: 5px; }
+#pulseaudio.v100 { border-right: 100px solid currentColor; margin-right: 0px; }
+

@@ -1,0 +1,243 @@
+// -*- mode: jsonc -*-
+{
+	// My stuff
+	"margin-top": 15,
+	"margin-left": 20,
+	"margin-right": 20,
+	"reload_style_on_change": true, //doesn't work I think
+
+    // "layer": "top", // Waybar at top layer
+    // "position": "bottom", // Waybar position (top|bottom|left|right)
+    "height": 40, // Waybar height (to be removed for auto height)
+    // "width": 1280, // Waybar width
+    "spacing": 4, // Gaps between modules (4px)
+    // Choose the order of the modules
+    "modules-left": [
+    	"hyprland/workspaces"
+		// "custom/ascii_volume"
+        //"custom/media"
+    ],
+    //"modules-center": [
+		//"keyboard-state"
+    //],
+    "modules-right": [
+        // "mpd",
+        // "idle_inhibitor",
+        "pulseaudio",
+        "network",
+        "power-profiles-daemon",
+        // "cpu",
+        // "memory",
+        // "temperature",
+        "backlight",
+        "keyboard-state",
+        "battery",
+        // "battery#bat2",
+        "clock",
+        "tray",
+        "custom/power"
+    ],
+    // Modules configuration
+    "hyprland/workspaces": {
+         "disable-scroll": true,
+         "all-outputs": true,
+         "warp-on-scroll": false,
+         "format": "{name}: {icon}",
+         "format-icons": {
+             "urgent": "",
+             "active": "",
+             "default": ""
+         }
+     },
+    "keyboard-state": {
+        "numlock": true,
+        "capslock": true,
+        "format": "{name} {icon}",
+        "format-icons": {
+            "locked": "",
+            "unlocked": ""
+        }
+    },
+    "hyprland/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+    "hyprland/scratchpad": {
+        "format": "{icon} {count}",
+        "show-empty": false,
+        "format-icons": ["", ""],
+        "tooltip": true,
+        "tooltip-format": "{app}: {title}"
+    },
+    "mpd": {
+        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
+        "format-disconnected": "Disconnected ",
+        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+        "unknown-tag": "N/A",
+        "interval": 5,
+        "consume-icons": {
+            "on": " "
+        },
+        "random-icons": {
+            "off": "<span color=\"#f53c3c\"></span> ",
+            "on": " "
+        },
+        "repeat-icons": {
+            "on": " "
+        },
+        "single-icons": {
+            "on": "1 "
+        },
+        "state-icons": {
+            "paused": "",
+            "playing": ""
+        },
+        "tooltip-format": "MPD (connected)",
+        "tooltip-format-disconnected": "MPD (disconnected)"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
+    "tray": {
+        // "icon-size": 21,
+        "spacing": 10
+        // "icons": {
+        //   "blueman": "bluetooth",
+        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+        // }
+    },
+    "clock": {
+	"format": "{:%I:%M %p}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "{}% "
+    },
+    "temperature": {
+        // "thermal-zone": 2,
+        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 80,
+        // "format-critical": "{temperatureC}°C {icon}",
+        "format": "{temperatureF}°F {icon}",
+        "format-icons": ["", "", ""]
+    },
+    "backlight": {
+        // "device": "acpi_video1",
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""]
+    },
+    "battery": {
+        "states": {
+            // "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        // "format-good": "", // An empty format will hide the module
+        // "format-full": "",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "battery#bat2": {
+        "bat": "BAT2"
+    },
+    "power-profiles-daemon": {
+      "format": "{icon}",
+      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+      "tooltip": true,
+      "format-icons": {
+        "default": "",
+        "performance": "",
+        "balanced": "",
+        "power-saver": ""
+      }
+    },
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "{essid} ({signalStrength}%) ",
+        "format-ethernet": "{ipaddr}/{cidr} ",
+        "tooltip-format": "{ifname} via {gwaddr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+	//"pulseaudio": {
+		//"format": "{volume}%",
+		//"states": {
+			//"v0":   0,
+			//"v5":   5,
+			//"v10":  10,
+			//"v15":  15,
+			//"v20":  20,
+			//"v25":  25,
+			//"v30":  30,
+			//"v35":  35,
+			//"v40":  40,
+			//"v45":  45,
+			//"v50":  50,
+			//"v55":  55,
+			//"v60":  60,
+			//"v65":  65,
+			//"v70":  70,
+			//"v75":  75,
+			//"v80":  80,
+			//"v85":  85,
+			//"v90":  90,
+			//"v95":  95,
+			//"v100": 100
+			//},
+		//"format-icons": [""]
+		//}
+	//}
+
+
+	
+	"pulseaudio": {
+		"format":          "{volume}% {icon} {format_source}",
+		"format-muted":    " {format_source}",
+		"format-source":   "{volume}% ",
+		"format-source-muted":"",
+		"format-icons": [
+			"░░░░░░░░░░",
+			//"▒░░░░░░░░░",
+			"█░░░░░░░░░",
+			//"█▒░░░░░░░░",
+			"██░░░░░░░░",
+			//"██▒░░░░░░░",
+			"███░░░░░░░",
+			//"███▒░░░░░░",
+			"████░░░░░░",
+			//"████▒░░░░░",
+			"█████░░░░░",
+			//"█████▒░░░░",
+			"██████░░░░",
+			//"██████▒░░░",
+			"███████░░░",
+			//"███████▒░░",
+			"████████░░",
+			//"████████▒░",
+			"█████████░",
+			//"█████████▒",
+			"██████████"
+		  ],
+		"on-click": "pavucontrol"
+	},
+
+	"custom/ascii_volume": {
+		"format": "{}",
+		"interval": 10,
+		"exec": "~/.config/waybar/scripts/ascii_volume.sh",
+		"return-type": "string"
+	}
+}
